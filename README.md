@@ -32,6 +32,7 @@ It works with the renderer as shipped. No patched build is needed.
 - DankMaterialShell 1.6.2 or newer.
 - `linux-wallpaperengine`, Python 3.10 or newer, `zenity`, and a systemd user session.
 - Optional: the [linux-wallpaper-engine](https://github.com/jagrat7/linux-wallpaper-engine) app
+  (wallpaperX, AUR `wallpaperx-bin`)
   to choose wallpapers and playlists, and `nvidia-smi` for the released-memory figure.
 
 Tested on Hyprland 0.56.2 with DMS 1.6.2 and linux-wallpaperengine `b016d7d`, on three 4K

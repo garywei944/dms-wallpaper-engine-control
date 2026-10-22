@@ -29,8 +29,8 @@
 - Hyprland：显示器、图层表面（layer surface）和暂停窗口都通过 `hyprctl` 读取。
 - DankMaterialShell 1.6.2 或更新版本。
 - `linux-wallpaperengine`、Python 3.10 或更新版本、`zenity`，以及 systemd 用户会话。
-- 可选：[linux-wallpaper-engine](https://github.com/jagrat7/linux-wallpaper-engine) 应用，用来选择
-  壁纸和播放列表；`nvidia-smi`，用来显示释放的显存数值。
+- 可选：[linux-wallpaper-engine](https://github.com/jagrat7/linux-wallpaper-engine) 应用
+  （wallpaperX，AUR `wallpaperx-bin`），用来选择壁纸和播放列表；`nvidia-smi`，用来显示释放的显存数值。
 
 测试环境：Hyprland 0.56.2、DMS 1.6.2、linux-wallpaperengine `b016d7d`，三块 4K 显示器，另外用
 Hyprland 的 headless 输出测试了热插拔、竖屏和跨屏配置。

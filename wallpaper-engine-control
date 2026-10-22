@@ -66,6 +66,8 @@ APP_STATE_FILES = (  # the linux-wallpaper-engine app, native and Flatpak
     Path.home()
     / ".var/app/com.github.jagrat7.LinuxWallpaperEngine/config/Linux Wallpaper Engine/active-wallpapers.json",
 )
+APP_EXECUTABLE = "/opt/wallpaperx/linux-wallpaper-engine"  # wallpaperX (AUR wallpaperx-bin)
+APP_ASAR = "linux-wallpaper-engine-ux/app.asar"  # its older package, on the system Electron
 STEAM_APP_DIRS = (
     Path.home() / ".local/share/Steam/steamapps/common/wallpaper_engine",
     Path.home() / ".steam/steam/steamapps/common/wallpaper_engine",
@@ -183,13 +185,15 @@ def renderers() -> list[Renderer]:
     return sorted(found, key=lambda renderer: renderer.pid)
 
 
-def app_running() -> bool:
-    """Whether the linux-wallpaper-engine app is open; its Electron helper processes carry --type=."""
-    return any(
-        any(arg.endswith("linux-wallpaper-engine-ux/app.asar") for arg in args)
-        and not any(arg.startswith("--type=") for arg in args)
-        for _, _, args in own_processes()
+def is_app(exe: str, args: Sequence[str]) -> bool:
+    """The linux-wallpaper-engine app's main process; its Electron helpers carry --type=."""
+    return (exe == APP_EXECUTABLE or any(arg.endswith(APP_ASAR) for arg in args)) and not any(
+        arg.startswith("--type=") for arg in args
     )
+
+
+def app_running() -> bool:
+    return any(is_app(exe, args) for _, exe, args in own_processes())
 
 
 def newest_per_output(found: list[Renderer]) -> dict[str, Renderer]:
@@ -200,8 +204,8 @@ def newest_per_output(found: list[Renderer]) -> dict[str, Renderer]:
 def launched_by_app(pid: int) -> bool:
     try:
         parent = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1]
-        return b"linux-wallpaper-engine-ux" in Path(f"/proc/{parent}/cmdline").read_bytes()
-    except (OSError, IndexError):
+        return is_app(os.readlink(f"/proc/{parent}/exe"), proc_args(int(parent)))
+    except (OSError, IndexError, ValueError):
         return False
 
 

@@ -32,8 +32,8 @@ Singleton {
     readonly property bool acting: busy !== "" && busy !== "status"
     readonly property bool canSwitch: running && outputs.some(entry => entry.playlist !== "")
 
-    // The linux-wallpaper-engine app, where wallpapers and playlists are chosen (native, Flatpak).
-    readonly property var appDesktopIds: ["linux-wallpaper-engine-ux", "com.github.jagrat7.LinuxWallpaperEngine"]
+    // The linux-wallpaper-engine app (wallpaperX), where wallpapers and playlists are chosen (native, Flatpak).
+    readonly property var appDesktopIds: ["wallpaperx", "linux-wallpaper-engine-ux", "com.github.jagrat7.LinuxWallpaperEngine"]
     readonly property string appWindowId: "Linux Wallpaper Engine"
     readonly property var appEntry: DesktopEntries.applications.values.find(entry => appDesktopIds.includes(entry.id)) ?? null
 

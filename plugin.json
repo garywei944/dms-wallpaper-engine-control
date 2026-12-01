@@ -10,7 +10,7 @@
   ],
   "component": "./WallpaperEngineControl.qml",
   "icon": "wallpaper",
-  "requires_dms": ">=1.6.2",
+  "requires_dms": ">=2.0.0",
   "requires": [
     "linux-wallpaperengine",
     "python3",

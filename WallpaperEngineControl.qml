@@ -4,6 +4,7 @@ import Quickshell.Widgets
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 // Bar pill for wallpaper-engine-control: left click opens the panel, right click pauses or resumes.
 // IPC: dms ipc call wallpaperEngineControl toggle|pause|resume|next|nextFocused|stop|start|status
@@ -95,7 +96,7 @@ PluginComponent {
         }
     }
 
-    component ActionButton: DankButton {
+    component ActionButton: DButton {
         property bool emphasized
 
         width: (parent.width - parent.spacing * 2) / 3
@@ -114,7 +115,7 @@ PluginComponent {
         implicitWidth: size
         implicitHeight: size
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             visible: !stateIcon.spinning
             name: stateIcon.name
@@ -122,7 +123,7 @@ PluginComponent {
             color: stateIcon.color
         }
 
-        DankSpinner {
+        DSpinner {
             anchors.centerIn: parent
             visible: stateIcon.spinning
             size: stateIcon.size - Theme.spacingXS
@@ -142,7 +143,7 @@ PluginComponent {
                 Row {
                     spacing: Theme.spacingS
 
-                    DankActionButton {
+                    DActionButton {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: engine.appEntry !== null
                         iconName: "photo_library"
@@ -174,7 +175,7 @@ PluginComponent {
                                 color: root.tone
                             }
 
-                            DankSpinner {
+                            DSpinner {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: engine.acting
                                 size: Theme.fontSizeSmall
@@ -258,7 +259,7 @@ PluginComponent {
                                     radius: Theme.cornerRadius
                                     color: Theme.surfaceContainerHigh
 
-                                    DankIcon {
+                                    DIcon {
                                         anchors.centerIn: parent
                                         visible: preview.status !== Image.Ready
                                         name: "wallpaper"
@@ -301,7 +302,7 @@ PluginComponent {
                                         }
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         anchors.right: parent.right
                                         anchors.bottom: parent.bottom
                                         anchors.margins: Theme.spacingXS
@@ -322,7 +323,7 @@ PluginComponent {
                                         visible: card.switching
                                         color: Theme.withAlpha(Theme.surface, 0.55)
 
-                                        DankSpinner {
+                                        DSpinner {
                                             anchors.centerIn: parent
                                             size: Theme.iconSize
                                             color: Theme.primary
@@ -361,7 +362,7 @@ PluginComponent {
                     topPadding: Theme.spacingL
                     bottomPadding: Theme.spacingL
 
-                    DankIcon {
+                    DIcon {
                         anchors.horizontalCenter: parent.horizontalCenter
                         name: root.glyph
                         size: Theme.iconSizeLarge + Theme.spacingM
@@ -402,7 +403,7 @@ PluginComponent {
                         height: firstRun.height + Theme.spacingM
                         visible: engine.stopped && !engine.startable && engine.appEntry !== null
 
-                        DankButton {
+                        DButton {
                             id: firstRun
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.bottom: parent.bottom
